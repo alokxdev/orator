@@ -1,0 +1,13 @@
+@import "tailwindcss";
+
+/* Force Tailwind to scan your project files */
+@source "../index.html";
+@source "./**/*.{js,jsx,ts,tsx}";
+/* Tiptap Placeholder Fix */
+.ProseMirror p.is-editor-empty:first-child::before {
+  content: attr(data-placeholder);
+  float: left;
+  color: #9ca3af; /* tailwind gray-400 */
+  pointer-events: none;
+  height: 0;
+}

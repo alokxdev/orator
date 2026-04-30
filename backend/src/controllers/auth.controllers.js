@@ -20,10 +20,14 @@ export const signup = async (req, res, next) => {
     }
 
     const user = await User.create({ username, password });
+    const token = signToken({
+      userId: user._id,
+    });
 
     res.status(201).json({
       message: "User created sucsessfully",
-      userId: user._id,
+      user,
+      token,
     });
   } catch (error) {
     next(error);
@@ -61,6 +65,7 @@ export const login = async (req, res, next) => {
 
     res.status(200).json({
       message: "Login successful",
+      user,
       token,
     });
   } catch (error) {
